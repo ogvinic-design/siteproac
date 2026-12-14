@@ -290,6 +290,18 @@ if(sim){
   err.classList.add('ok');err.textContent='Mensagem pronta! Confirme o envio no WhatsApp.';setTimeout(()=>err.classList.remove('ok'),4000)});
  show(1);render();
 }
+const orc=document.getElementById('orcForm');
+if(orc){const err=document.getElementById('orcErr'),bubble=document.getElementById('bubble');
+ const q=new URLSearchParams(location.search).get('servico');
+ if(q){const m={portaria:'Portaria 24h',recepcao:'Recepcionista',limpeza:'Auxiliar de Limpeza',jardinagem:'Jardinagem',manutencao:'Manutenção Predial',facilities:'Serviços Personalizados'}[q];
+  const box=m&&[...orc.querySelectorAll('input[name=servico]')].find(i=>i.value===m);if(box)box.checked=true}
+ let shown='',tt;
+ const render=()=>{const target=waText(orc);clearInterval(tt);
+  if(reduce||!target.startsWith(shown)){shown=target;bubble.textContent=target;bubble.insertAdjacentHTML('beforeend','<span class="cur"></span>');return}
+  tt=setInterval(()=>{if(shown.length>=target.length){clearInterval(tt);return}shown=target.slice(0,shown.length+2);bubble.textContent=shown;bubble.insertAdjacentHTML('beforeend','<span class="cur"></span>')},18)};
+ orc.addEventListener('input',render);orc.addEventListener('change',render);render();
+ orc.addEventListener('submit',e=>{e.preventDefault();if(!check(orc,err))return;openWA(orc);
+  err.classList.add('ok');err.textContent='Mensagem pronta! Confirme o envio no WhatsApp.';setTimeout(()=>err.classList.remove('ok'),4000)})}
 const work=document.getElementById('work');
 if(work){const err=document.getElementById('workErr'),mail=document.getElementById('workMail');
  const upd=()=>{if(mail)mail.href='mailto:contato@proac.com.br?subject='+encodeURIComponent('Currículo - Trabalhe conosco')+'&body='+encodeURIComponent(waText(work)+'\n\n(Anexe seu currículo em PDF, DOC ou DOCX a este e-mail.)')};

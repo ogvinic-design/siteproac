@@ -554,3 +554,18 @@ footer .socials{margin-top:30px}
 @media (max-width:980px){.qs-grid{grid-template-columns:1fr}.qs-txt{border-right:0;padding-right:0;border-bottom:2px solid rgba(159,180,255,.35);padding-bottom:28px}
  .qs-mvv{grid-template-columns:1fr}.qs-band{flex-direction:column;align-items:flex-start}}
 @media (max-width:760px){.cc-head h2{display:none}.cc-head .kicker{margin-bottom:10px}}
+
+/* ================= ORÇAMENTO: formulário inteiro em um bloco ================= */
+.orc-hero{padding-bottom:30px}
+.orc-full{padding-top:20px}
+.orc-grid{display:grid;grid-template-columns:1.6fr .9fr;gap:clamp(24px,4vw,56px);align-items:start}
+.orc-form{background:var(--navy2);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3.4vw,44px);display:grid;gap:34px}
+.of-sec h3{display:flex;align-items:center;gap:12px;font-size:clamp(19px,1.8vw,24px);font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+.of-sec h3 span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2c56e0;font-size:14px;flex:none}
+.orc-form .chips{gap:8px}
+.orc-form .chip span{padding:11px 16px;font-size:14.5px}
+.of-send{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.orc-aside{position:sticky;top:100px;display:grid;gap:18px}
+.orc-aside .perks{margin-top:0}
+.orc-aside .chat{margin-top:0;max-width:none}
+@media (max-width:980px){.orc-grid{grid-template-columns:1fr}.orc-aside{position:static}}
