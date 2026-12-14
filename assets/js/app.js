@@ -175,6 +175,13 @@ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&window
   const cc=CircularCarousel(el,{counter:i=>{num.textContent=String(i+1).padStart(2,'0')}});
   if(btn)btn.addEventListener('click',()=>{const p=!cc.paused;cc.pause(p);btn.setAttribute('aria-pressed',p);btn.querySelector('span').textContent=p?'Retomar o giro':'Pausar o giro'});
   if(matchMedia('(prefers-reduced-motion: reduce)').matches&&btn)btn.hidden=true}}
+/* ================= MANIFESTO (palavras acendendo com a rolagem) ================= */
+{const lead=document.querySelector('.mf-lead');
+ if(lead){const words=[];lead.querySelectorAll('[data-split]').forEach(el=>{const t=el.textContent.split(/(\s+)/);el.textContent='';
+  t.forEach(x=>{if(/^\s+$/.test(x)||!x){el.append(x);return}const s=document.createElement('span');s.className='w';s.textContent=x;el.append(s);words.push(s)})});
+  if(reduce)words.forEach(w=>w.classList.add('on'));
+  else{const tick=()=>{const r=lead.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(innerHeight*.55+r.height*.4)));
+   const k=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<k));requestAnimationFrame(tick)};requestAnimationFrame(tick)}}}
 /* ================= LOGO ELÉTRICA ================= */
 if(window.ElectricLogo){
  const FULL={color:'#a9c1ff',glowColor:'#2c56e0',scale:.62,strands:4,bend:.6,crackle:1.5,arcs:1,speed:2.5,interactive:true,intensity:1,glow:1,thickness:1.5,flicker:.6,fill:0,cursorIntensity:.75,cursorRadius:100};
