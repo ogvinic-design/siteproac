@@ -525,3 +525,31 @@ footer .socials{margin-top:30px}
 .cc-side .cc-meta{margin-top:6px}
 .cc{margin-top:0}
 @media (max-width:900px){.cc-head{grid-template-columns:1fr}}
+
+/* ================= QUEM SOMOS: texto + missão/visão/valores + faixa ================= */
+.qs-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(30px,5vw,70px);align-items:start}
+.qs-txt{display:grid;gap:18px;padding-right:clamp(20px,4vw,60px);border-right:2px solid rgba(159,180,255,.35)}
+.qs-txt p{font-size:clamp(16px,1.35vw,19px);line-height:1.65;color:var(--mute)}
+.qs-txt b{color:#fff;font-weight:800}
+.qs-txt .qs-sl{margin-top:8px;color:#fff;font-weight:800;font-size:clamp(19px,1.7vw,24px);letter-spacing:-.02em}
+.qs-mvv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.qs-mvv article{text-align:center;padding:26px 18px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));transition:transform .5s cubic-bezier(.22,1,.36,1),border-color .3s}
+.qs-mvv article:hover{transform:translateY(-4px);border-color:rgba(159,180,255,.45)}
+.qs-mvv svg{width:54px;height:54px;fill:none;stroke:#9fb4ff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.qs-mvv h3{margin-top:14px;font-size:24px;font-weight:800;position:relative;padding-bottom:14px}
+.qs-mvv h3::after{content:"";position:absolute;left:50%;bottom:0;width:56px;height:2px;margin-left:-28px;background:#3d6bff;border-radius:2px}
+.qs-mvv p{margin-top:14px;color:var(--mute);font-size:15px;line-height:1.55}
+.qs-mvv ul{list-style:none;margin-top:14px;display:grid;gap:8px;text-align:left}
+.qs-mvv li{display:flex;gap:8px;align-items:flex-start;color:var(--mute);font-size:15px;line-height:1.4}
+.qs-mvv li svg{width:18px;height:18px;flex:none;margin-top:1px;stroke-width:1.8}
+.qs-band-wrap{padding-top:0}
+.qs-band{position:relative;border-radius:26px;overflow:hidden;min-height:300px;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:clamp(30px,4vw,56px);isolation:isolate}
+.qs-band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(1) contrast(1.1)}
+.qs-band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#1d4ed8 0%,rgba(29,78,216,.94) 45%,rgba(29,78,216,.55) 100%);mix-blend-mode:multiply}
+.qs-band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(29,78,216,.85) 0%,rgba(29,78,216,.25) 100%)}
+.qs-band-l p{font-size:clamp(20px,2.2vw,32px);font-weight:600;line-height:1.25;letter-spacing:-.015em}
+.qs-band-l strong{display:block;margin-top:10px;font-size:clamp(28px,3.6vw,54px);font-weight:900;letter-spacing:-.03em;text-transform:uppercase;line-height:1}
+.qs-band-l i{display:block;width:160px;height:3px;background:#7dd3fc;margin-top:18px;border-radius:2px}
+.qs-band-r{border-left:3px solid #fff;padding-left:18px;font-size:clamp(18px,1.8vw,26px);font-weight:800;line-height:1.2}
+@media (max-width:980px){.qs-grid{grid-template-columns:1fr}.qs-txt{border-right:0;padding-right:0;border-bottom:2px solid rgba(159,180,255,.35);padding-bottom:28px}
+ .qs-mvv{grid-template-columns:1fr}.qs-band{flex-direction:column;align-items:flex-start}}
