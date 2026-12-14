@@ -515,3 +515,13 @@ footer .socials{margin-top:30px}
 @keyframes dockbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.dock.run .dock-bar{animation:none}.dock-txt.swap strong,.dock-txt.swap span{animation:none}}
+
+/* texto ao lado do título do carrossel */
+.cc-head{display:grid;grid-template-columns:1.1fr .9fr;align-items:end;gap:clamp(24px,5vw,80px)}
+.cc-side{display:grid;gap:14px;justify-items:start}
+.cc-quote{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-style:italic;font-size:clamp(22px,2.3vw,34px);letter-spacing:-.025em;line-height:1.12;
+ background:linear-gradient(90deg,#fff 0%,#9fb4ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cc-sub{color:var(--mute);font-size:clamp(16px,1.3vw,19px);line-height:1.6;max-width:44ch}
+.cc-side .cc-meta{margin-top:6px}
+.cc{margin-top:0}
+@media (max-width:900px){.cc-head{grid-template-columns:1fr}}
