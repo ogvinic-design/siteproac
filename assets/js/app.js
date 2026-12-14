@@ -182,6 +182,10 @@ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&window
   if(reduce)words.forEach(w=>w.classList.add('on'));
   else{const tick=()=>{const r=lead.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(innerHeight*.55+r.height*.4)));
    const k=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<k));requestAnimationFrame(tick)};requestAnimationFrame(tick)}}}
+/* ================= GENTE QUE FICA (parallax suave) ================= */
+{const g=document.getElementById('gente');
+ if(g&&!reduce){const tick=()=>{const r=g.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){
+  const p=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height*.6)));g.style.setProperty('--gp',(p*2-1).toFixed(3))}requestAnimationFrame(tick)};requestAnimationFrame(tick)}}
 /* ================= PERGUNTAS FREQUENTES ================= */
 document.querySelectorAll('.faq-q').forEach(b=>b.addEventListener('click',()=>{
  const it=b.closest('.faq-item'),open=!it.classList.contains('open');
