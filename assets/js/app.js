@@ -182,6 +182,11 @@ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&window
   if(reduce)words.forEach(w=>w.classList.add('on'));
   else{const tick=()=>{const r=lead.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(innerHeight*.55+r.height*.4)));
    const k=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<k));requestAnimationFrame(tick)};requestAnimationFrame(tick)}}}
+/* ================= PERGUNTAS FREQUENTES ================= */
+document.querySelectorAll('.faq-q').forEach(b=>b.addEventListener('click',()=>{
+ const it=b.closest('.faq-item'),open=!it.classList.contains('open');
+ it.parentElement.querySelectorAll('.faq-item.open').forEach(o=>{o.classList.remove('open');o.querySelector('.faq-q').setAttribute('aria-expanded','false')});
+ if(open){it.classList.add('open');b.setAttribute('aria-expanded','true')}}));
 /* ================= LOGO ELÉTRICA ================= */
 if(window.ElectricLogo){
  const FULL={color:'#a9c1ff',glowColor:'#2c56e0',scale:.62,strands:4,bend:.6,crackle:1.5,arcs:1,speed:2.5,interactive:true,intensity:1,glow:1,thickness:1.5,flicker:.6,fill:0,cursorIntensity:.75,cursorRadius:100};
