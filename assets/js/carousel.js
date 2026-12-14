@@ -6,7 +6,7 @@ const easeOutQuint=t=>1-Math.pow(1-t,5);
 const SPRING=118,SETTLE=9,DRAG_T=5,TO_RAD=Math.PI/180;
 
 function CircularCarousel(root,o){
- const s=Object.assign({cardW:300,cardH:410,gap:34,tilt:-5,perspective:2500,speed:14,direction:'left',momentum:.6,snap:true,
+ const s=Object.assign({cardW:340,cardH:460,gap:40,tilt:-5,perspective:2500,speed:14,direction:'left',momentum:.6,snap:true,
   pauseOnHover:true,parallax:.3,stretch:.5,depthFade:.55,introMs:1400},o);
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(reduce){s.speed=0;s.parallax=0;s.stretch=0}
