@@ -307,14 +307,37 @@ if(orc){const err=document.getElementById('orcErr'),bubble=document.getElementBy
   const top=()=>{const y=orc.getBoundingClientRect().top+scrollY-110;if(orc.getBoundingClientRect().top<0)scrollTo({top:y,behavior:reduce?'auto':'smooth'})};
   nx.addEventListener('click',()=>{if(!check(secs[st],err))return;go(st+1);top()});
   bk.addEventListener('click',()=>{if(st>0){go(st-1);top()}})}
+ const valid=()=>{if(check(orc,err))return true;const bad=secs.findIndex(x=>!check(x,err));if(bad>=0&&orc.classList.contains('stepped')){go(bad);check(secs[bad],err)}return false};
+ const wa=document.getElementById('orcWA');if(wa)wa.addEventListener('click',()=>{if(valid())openWA(orc)});
+ const send=document.getElementById('orcSend'),ok=document.getElementById('orcOk');
  orc.addEventListener('submit',e=>{e.preventDefault();if(orc.classList.contains('stepped')&&st<secs.length-1){if(check(secs[st],err))go(st+1);return}
-  if(!check(orc,err)){const bad=secs.findIndex(x=>!check(x,err));if(bad>=0&&orc.classList.contains('stepped')){go(bad);check(secs[bad],err)}return}openWA(orc);
-  err.classList.add('ok');err.textContent='Mensagem pronta! Confirme o envio no WhatsApp.';setTimeout(()=>err.classList.remove('ok'),4000)})}
+  if(!valid())return;
+  const hp=orc.querySelector('[name=_honey]');if(hp&&hp.value)return;
+  const data={_subject:orc.dataset.subject,_template:'table',_captcha:'false'};collect(orc).forEach(([l,v])=>{data[l]=v});
+  const em=orc.querySelector('[name=email]');if(em&&em.value)data._replyto=em.value.trim();
+  send.disabled=true;const lbl=send.textContent;send.textContent='Enviando…';err.textContent='';
+  fetch('https://formsubmit.co/ajax/'+orc.dataset.mail,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+   .then(r=>r.json().then(j=>{if(!r.ok||String(j.success)==='false')throw new Error(j.message||'erro')}))
+   .then(()=>{orc.classList.add('sent');ok.hidden=false;ok.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})})
+   .catch(()=>{err.textContent='Não foi possível enviar agora. Tente de novo ou use o botão do WhatsApp.'})
+   .finally(()=>{send.disabled=false;send.textContent=lbl})})}
 const work=document.getElementById('work');
-if(work){const err=document.getElementById('workErr'),mail=document.getElementById('workMail');
- const upd=()=>{if(mail)mail.href='mailto:contato@proac.com.br?subject='+encodeURIComponent('Currículo - Trabalhe conosco')+'&body='+encodeURIComponent(waText(work)+'\n\n(Anexe seu currículo em PDF, DOC ou DOCX a este e-mail.)')};
- work.addEventListener('input',upd);upd();
- work.addEventListener('submit',e=>{e.preventDefault();if(!check(work,err))return;openWA(work)});
- if(mail)mail.addEventListener('click',e=>{if(!check(work,err))e.preventDefault()});
+if(work){const err=document.getElementById('workErr'),cv=document.getElementById('f-cv'),cvName=document.getElementById('cvName'),wok=document.getElementById('workOk');
+ if(new URLSearchParams(location.search).get('enviado')==='1'){work.classList.add('sent');wok.hidden=false}
+ if(cv)cv.addEventListener('change',()=>{cvName.textContent=cv.files[0]?cv.files[0].name:'Escolher arquivo';err.textContent=''});
+ work.addEventListener('submit',e=>{
+  if(!check(work,err)){e.preventDefault();return}
+  const f=cv&&cv.files[0];
+  if(!f){e.preventDefault();err.textContent='Anexe seu currículo.';return}
+  if(!/\.(pdf|docx?)$/i.test(f.name)){e.preventDefault();err.textContent='O currículo precisa estar em PDF, DOC ou DOCX.';return}
+  if(f.size>5*1024*1024){e.preventDefault();err.textContent='O currículo precisa ter até 5 MB.';return}
+  const hp=work.querySelector('[name=_honey]');if(hp&&hp.value){e.preventDefault();return}
+  document.getElementById('workNext').value=location.origin+location.pathname+'?enviado=1#candidatura';
+  const b=document.getElementById('workSend');b.textContent='Enviando…';setTimeout(()=>{b.disabled=true},0)})
 }
+document.querySelectorAll('[data-yt]').forEach(c=>{const b=c.querySelector('.yt-play');if(!b)return;
+ const play=()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+c.dataset.yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+  f.title='Vídeo de apresentação da PROAC';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+  c.classList.add('on');c.appendChild(f);b.remove()};
+ b.addEventListener('click',play)});
 })();

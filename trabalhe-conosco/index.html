@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://formsubmit.co; frame-src https://www.youtube-nocookie.com https://primebid.com.br https://www.primebid.com.br; manifest-src 'self'; base-uri 'none'; form-action https://formsubmit.co; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <meta name="format-detection" content="telephone=no">
@@ -50,7 +50,7 @@
    <span class="pn-rim"></span>
   </div>
  </nav>
- <a class="cta" href="https://primebid.com.br/comprador/terceirizacao/solicitar-cotacao" target="_blank" rel="noopener noreferrer">Solicitar orçamento</a>
+ <a class="cta" href="../orcamento/">Solicitar orçamento</a>
 </header>
 <main class="content sub" id="conteudo">
 <nav class="crumbs" aria-label="Você está em"><a href="../">Home</a> › <span>Trabalhe conosco</span></nav>
@@ -70,17 +70,25 @@
     <p class="lede">Estamos sempre em busca de profissionais comprometidos para fazer a diferença.</p>
     <p class="lede small">Seus dados serão usados somente para os processos seletivos da PROAC. <a href="../privacidade/">Política de Privacidade</a>.</p>
    </div>
-   <form id="work" novalidate data-intro="Olá, PROAC! Quero me candidatar a uma vaga.">
+   <form id="work" novalidate data-intro="Olá, PROAC! Quero me candidatar a uma vaga." method="post" enctype="multipart/form-data" action="https://formsubmit.co/rh@proac.com.br">
+    <input type="hidden" name="_subject" value="Nova candidatura pelo site PROAC">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" id="workNext" value="">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="two"><div class="f" data-k="nome" data-label="Nome completo" data-req="Informe seu nome completo."><label for="f-nome">Nome completo <b aria-hidden="true">*</b></label><input id="f-nome" name="nome" type="text" autocomplete="name"></div><div class="f" data-k="email" data-label="E-mail" data-req="Informe seu e-mail." data-type="email"><label for="f-email">E-mail <b aria-hidden="true">*</b></label><input id="f-email" name="email" type="email" autocomplete="email"></div></div>
     <div class="two"><div class="f" data-k="tel" data-label="Telefone / WhatsApp" data-req="Informe seu telefone." data-type="tel"><label for="f-tel">Telefone / WhatsApp <b aria-hidden="true">*</b></label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel"></div><div class="f" data-k="nasc" data-label="Data de nascimento" data-req="Informe sua data de nascimento."><label for="f-nasc">Data de nascimento <b aria-hidden="true">*</b></label><input id="f-nasc" name="nasc" type="date" autocomplete="bday"></div></div>
     <div class="two"><div class="f" data-k="bairro" data-label="Bairro onde mora" data-req="Informe o bairro onde você mora."><label for="f-bairro">Bairro onde mora <b aria-hidden="true">*</b></label><input id="f-bairro" name="bairro" type="text"></div><div class="f" data-k="area" data-label="Área de interesse" data-req="Selecione uma área."><label for="f-area">Área de interesse <b aria-hidden="true">*</b></label><select id="f-area" name="area"><option>Portaria e controle de acesso</option><option>Limpeza e conservação</option><option>Jardinagem e paisagismo</option><option>Manutenção</option><option>Recepção</option><option>Administrativo</option></select></div></div>
-    <div class="note">Currículo: envie em PDF, DOC ou DOCX (até 5 MB) pelo e-mail ou WhatsApp, logo após enviar seus dados.</div>
+    <div class="field file">
+     <label for="f-cv">Currículo <span aria-hidden="true">*</span></label>
+     <label class="drop" for="f-cv"><input id="f-cv" type="file" name="attachment" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><span class="drop-t" id="cvName">Escolher arquivo</span><small>PDF, DOC ou DOCX, até 5 MB</small></label>
+    </div>
     <label class="check"><input type="checkbox" name="consent" value="sim"><span>Autorizo o armazenamento dos meus dados para participar dos processos seletivos da PROAC.</span></label>
     <p class="err" id="workErr" role="alert"></p>
-    <div class="btns u2">
-     <button class="btn" type="submit" data-specular>Enviar candidatura</button>
-     <a class="btn" data-specular id="workMail" href="mailto:contato@proac.com.br">Enviar currículo por e-mail</a>
+    <div class="btns">
+     <button class="btn" type="submit" data-specular id="workSend">Enviar candidatura</button>
     </div>
+    <div class="of-ok" id="workOk" hidden><strong>Candidatura enviada!</strong><span>Recebemos seus dados e seu currículo. Boa sorte!</span></div>
    </form>
   </div>
  </section> <section class="blk ">
@@ -88,10 +96,11 @@
   <h2 class="rv"><span>Como é o</span><span>nosso processo.</span></h2>
   <div class="grid5"><article class="card"><span class="cn">01</span><h3>Cadastro</h3><p>Envio do currículo e dos dados.</p></article><article class="card"><span class="cn">02</span><h3>Análise</h3><p>A equipe avalia o perfil.</p></article><article class="card"><span class="cn">03</span><h3>Entrevista</h3><p>Uma conversa sobre suas experiências.</p></article><article class="card"><span class="cn">04</span><h3>Contratação</h3><p>Se aprovado, a admissão começa.</p></article><article class="card"><span class="cn">05</span><h3>Desenvolvimento</h3><p>Você cresce com a PROAC.</p></article></div>
  </section> <section class="blk apres">
-  <a class="apres-card plain" href="https://www.youtube.com/@proacoficial" target="_blank" rel="noopener noreferrer">
-   <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-   <span class="apres-txt"><span class="kicker">Conheça o time PROAC</span><strong>Toda trajetória começa com uma oportunidade.</strong><small>Assistir no YouTube</small></span>
-  </a>
+  <div class="apres-card yt" data-yt="i5EIbTXNEXQ">
+   <img src="../assets/img/equipe.webp" alt="Equipe da PROAC reunida" loading="lazy">
+   <button type="button" class="yt-play" aria-label="Assistir ao vídeo de apresentação da PROAC"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
+   <span class="apres-txt"><span class="kicker">Conheça o time PROAC</span><strong>Toda trajetória começa com uma oportunidade.</strong><small>Clique para assistir</small></span>
+  </div>
  </section>
  <footer>
   <div class="fgrid">

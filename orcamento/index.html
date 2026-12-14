@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://formsubmit.co; frame-src https://www.youtube-nocookie.com https://primebid.com.br https://www.primebid.com.br; manifest-src 'self'; base-uri 'none'; form-action https://formsubmit.co; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <meta name="format-detection" content="telephone=no">
@@ -50,7 +50,7 @@
    <span class="pn-rim"></span>
   </div>
  </nav>
- <a class="cta" href="https://primebid.com.br/comprador/terceirizacao/solicitar-cotacao" target="_blank" rel="noopener noreferrer">Solicitar orçamento</a>
+ <a class="cta" href="../orcamento/">Solicitar orçamento</a>
 </header>
 <main class="content sub" id="conteudo">
 <nav class="crumbs" aria-label="Você está em"><a href="../">Home</a> › <span>Orçamento</span></nav>
@@ -67,7 +67,8 @@
  </section>
  <section class="blk orc-full" id="form">
   <div class="orc-grid">
-   <form class="orc-form" id="orcForm" novalidate data-intro="Olá, PROAC! Quero solicitar um orçamento.">
+   <form class="orc-form" id="orcForm" novalidate data-intro="Olá, PROAC! Quero solicitar um orçamento." data-mail="eliahu@proac.com.br" data-subject="Novo pedido de orçamento pelo site">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <ol class="of-steps" aria-hidden="true"><li class="on"><span>1</span>Local</li><li><span>2</span>Serviços</li><li><span>3</span>Seus dados</li></ol>
     <div class="of-sec">
      <h3><span>1</span>Para qual tipo de local você precisa de uma proposta?</h3>
@@ -88,14 +89,22 @@
     </div>
     <p class="err" id="orcErr" role="alert"></p>
     <div class="of-nav"><button type="button" class="btn g" id="ofBack">Voltar</button><button type="button" class="btn" id="ofNext">Continuar</button></div>
-    <div class="of-send"><button type="submit" class="btn" data-specular>Solicitar orçamento pelo WhatsApp</button>
-     <a class="btn g" href="https://primebid.com.br/comprador/terceirizacao/solicitar-cotacao" target="_blank" rel="noopener noreferrer">Prefiro o formulário de cotação</a></div>
+    <div class="of-send"><button type="submit" class="btn" data-specular id="orcSend">Enviar pedido de orçamento</button>
+     <button type="button" class="btn g" id="orcWA">Enviar pelo WhatsApp</button></div>
+    <div class="of-ok" id="orcOk" hidden><strong>Pedido enviado!</strong><span>Recebemos seus dados e a equipe da PROAC retorna em até 1 dia útil.</span></div>
    </form>
    <aside class="orc-aside">
     <ul class="perks"><li><b>Orçamento em até 1 dia útil</b></li><li><b>Proposta sem compromisso</b></li><li><b>Proteção dos dados</b><span>Seus dados são usados apenas para responder sua solicitação.</span></li></ul>
-    <div class="chat" aria-live="polite"><div class="chat-h"><i></i>PROAC · WhatsApp (11) 93049-4888</div><div class="bubble" id="bubble"><span class="cur"></span></div></div>
+    <div class="chat" aria-live="polite"><div class="chat-h"><i></i>Resumo do seu pedido</div><div class="bubble" id="bubble"><span class="cur"></span></div></div>
    </aside>
   </div>
+ </section>
+ <section class="blk pb-sec" id="cotacao">
+  <span class="kicker">Formulário de cotação</span>
+  <h2 class="rv"><span>Prefere a cotação</span><span>pela Primebid?</span></h2>
+  <p class="lede">Preencha aqui mesmo, sem sair do site.</p>
+  <div class="pb-frame"><iframe src="https://primebid.com.br/comprador/terceirizacao/solicitar-cotacao" title="Formulário de cotação PROAC na Primebid" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <p class="pb-alt">O formulário não carregou? <a href="https://primebid.com.br/comprador/terceirizacao/solicitar-cotacao" target="_blank" rel="noopener noreferrer">Abrir em outra aba</a>.</p>
  </section>
  <section class="blk contact">
   <span class="kicker">Contato direto</span>

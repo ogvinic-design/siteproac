@@ -618,3 +618,32 @@ footer.compact .fgrid{grid-template-columns:1fr 1.4fr}
 .qf h2 span{display:block}
 .qf h2 .qf-hl{color:#7ea2ff}
 .qf-sub{margin-top:clamp(24px,3vw,36px);padding-top:clamp(20px,2.4vw,30px);border-top:1px solid rgba(159,180,255,.35);font-size:clamp(17px,1.6vw,23px);color:#dfe6ff;max-width:46ch;line-height:1.5}
+
+/* honeypot anti-spam */
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+/* envio concluído */
+.of-ok{display:grid;gap:6px;padding:22px 24px;border-radius:20px;background:rgba(46,204,113,.12);border:1px solid rgba(46,204,113,.45)}
+.of-ok strong{font-size:clamp(20px,2vw,26px);font-weight:800}
+.of-ok span{color:#dfe6ff}
+.orc-form.sent>*:not(.of-ok),#work.sent>*:not(.of-ok){display:none!important}
+/* anexo do currículo */
+.field.file .drop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;cursor:pointer;padding:16px 18px;border:1px dashed rgba(159,180,255,.5);border-radius:14px;background:rgba(44,86,224,.08);transition:border-color .2s,background .2s}
+.field.file .drop:hover,.field.file .drop:focus-within{border-color:#7ea2ff;background:rgba(44,86,224,.16)}
+.field.file input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.drop-t{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.drop-t::before{content:"";display:inline-block;width:16px;height:16px;margin-right:10px;vertical-align:-2px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12'/%3E%3C/svg%3E") center/contain no-repeat}
+.field.file .drop small{color:var(--mute)}
+/* vídeo tocando no site */
+.apres-card.yt{cursor:default}
+.yt-play{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;cursor:pointer;display:grid;place-items:center;z-index:1;color:inherit}
+.apres-card.yt .apres-txt{pointer-events:none;z-index:1}
+.apres-card.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3;background:#000}
+.apres-card.yt.on::after,.apres-card.yt.on .apres-txt{display:none}
+@media (max-width:760px){.apres-card.yt.on{aspect-ratio:16/9}}
+/* Primebid embutido */
+.pb-frame{margin-top:clamp(22px,3vw,36px);border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.pb-frame iframe{display:block;width:100%;height:min(1400px,170vh);border:0}
+.pb-alt{margin-top:14px;color:var(--mute);font-size:15px}
+.pb-alt a{color:#9fb4ff;text-decoration:underline}
+.of-ok[hidden]{display:none!important}
+.pb-frame iframe{height:min(1200px,150vh)}
