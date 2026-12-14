@@ -186,6 +186,17 @@ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&window
 {const g=document.getElementById('gente');
  if(g&&!reduce){const tick=()=>{const r=g.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){
   const p=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height*.6)));g.style.setProperty('--gp',(p*2-1).toFixed(3))}requestAnimationFrame(tick)};requestAnimationFrame(tick)}}
+/* ================= DOCK DE BENEFÍCIOS ================= */
+{const dock=document.getElementById('dock');
+ if(dock){const bs=[...dock.querySelectorAll('.dock-b')],T=document.getElementById('dockT'),D=document.getElementById('dockD'),txt=dock.querySelector('.dock-txt');
+  let i=0,timer=0,user=false;
+  const set=k=>{i=k;bs.forEach((b,j)=>{b.classList.toggle('on',j===k);b.setAttribute('aria-pressed',j===k)});
+   T.textContent=bs[k].dataset.t;D.textContent=bs[k].dataset.d;txt.classList.remove('swap');void txt.offsetWidth;txt.classList.add('swap')};
+  const loop=()=>{clearTimeout(timer);if(user||reduce)return;dock.classList.remove('run');void dock.offsetWidth;dock.classList.add('run');
+   timer=setTimeout(()=>{set((i+1)%bs.length);loop()},3400)};
+  bs.forEach((b,k)=>{b.addEventListener('click',()=>{user=true;dock.classList.remove('run');clearTimeout(timer);set(k)});
+   b.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches){user=true;dock.classList.remove('run');clearTimeout(timer);set(k)}})});
+  new IntersectionObserver(([e])=>{if(e.isIntersecting)loop();else clearTimeout(timer)}).observe(dock)}}
 /* ================= PERGUNTAS FREQUENTES ================= */
 document.querySelectorAll('.faq-q').forEach(b=>b.addEventListener('click',()=>{
  const it=b.closest('.faq-item'),open=!it.classList.contains('open');
