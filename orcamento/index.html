@@ -55,15 +55,20 @@
 <main class="content sub" id="conteudo">
 <nav class="crumbs" aria-label="Você está em"><a href="../">Home</a> › <span>Orçamento</span></nav>
  <section class="blk orc-hero">
+  <div class="oh-grid"><div>
   <span class="kicker">Solicite seu orçamento</span>
   <h1 class="rv"><span>O que faz uma empresa</span><span>de terceirização ser</span><span>diferente das outras?</span></h1>
   <ul class="nots"><li>Não é o uniforme.</li><li>Não é a promessa.</li><li>Não é o preço.</li></ul>
   <p class="big">É o que acontece depois da contratação.</p>
   <p class="lede">Preencha o formulário e descubra que existe um jeito diferente de cuidar da sua operação.</p>
+  </div>
+  <figure class="oh-img rv"><img src="../assets/img/orcamento.webp" alt="Gestora e supervisor da PROAC analisando uma proposta no notebook"></figure>
+  </div>
  </section>
  <section class="blk orc-full" id="form">
   <div class="orc-grid">
    <form class="orc-form" id="orcForm" novalidate data-intro="Olá, PROAC! Quero solicitar um orçamento.">
+    <ol class="of-steps" aria-hidden="true"><li class="on"><span>1</span>Local</li><li><span>2</span>Serviços</li><li><span>3</span>Seus dados</li></ol>
     <div class="of-sec">
      <h3><span>1</span>Para qual tipo de local você precisa de uma proposta?</h3>
      <div class="chips" data-k="local" data-label="Tipo de local" data-req="Escolha o tipo de local."><label class="chip"><input type="radio" name="local" value="Condomínio residencial"><span>Condomínio residencial</span></label><label class="chip"><input type="radio" name="local" value="Condomínio comercial"><span>Condomínio comercial</span></label><label class="chip"><input type="radio" name="local" value="Empresa ou escritório"><span>Empresa ou escritório</span></label><label class="chip"><input type="radio" name="local" value="Indústria ou galpão"><span>Indústria ou galpão</span></label><label class="chip"><input type="radio" name="local" value="Academia"><span>Academia</span></label><label class="chip"><input type="radio" name="local" value="Outro"><span>Outro</span></label></div>
@@ -82,6 +87,7 @@
      <label class="check"><input type="checkbox" name="consent" value="sim"><span>Autorizo a PROAC a usar estes dados para responder minha solicitação. <a href="../privacidade/">Saiba como tratamos seus dados</a>.</span></label>
     </div>
     <p class="err" id="orcErr" role="alert"></p>
+    <div class="of-nav"><button type="button" class="btn g" id="ofBack">Voltar</button><button type="button" class="btn" id="ofNext">Continuar</button></div>
     <div class="of-send"><button type="submit" class="btn" data-specular>Solicitar orçamento pelo WhatsApp</button>
      <a class="btn g" href="https://primebid.com.br/comprador/terceirizacao/solicitar-cotacao" target="_blank" rel="noopener noreferrer">Prefiro o formulário de cotação</a></div>
    </form>
@@ -91,7 +97,6 @@
    </aside>
   </div>
  </section>
- <section class="blk wide-sec"><figure class="wide"><img src="../assets/img/orcamento.webp" alt="Gestora e supervisor da PROAC analisando uma proposta no notebook" loading="lazy"></figure></section>
  <section class="blk contact">
   <span class="kicker">Contato direto</span>
   <h2 class="rv"><span>Nossa equipe vai analisar</span><span>sua necessidade.</span></h2>

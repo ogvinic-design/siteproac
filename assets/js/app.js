@@ -300,7 +300,15 @@ if(orc){const err=document.getElementById('orcErr'),bubble=document.getElementBy
   if(reduce||!target.startsWith(shown)){shown=target;bubble.textContent=target;bubble.insertAdjacentHTML('beforeend','<span class="cur"></span>');return}
   tt=setInterval(()=>{if(shown.length>=target.length){clearInterval(tt);return}shown=target.slice(0,shown.length+2);bubble.textContent=shown;bubble.insertAdjacentHTML('beforeend','<span class="cur"></span>')},18)};
  orc.addEventListener('input',render);orc.addEventListener('change',render);render();
- orc.addEventListener('submit',e=>{e.preventDefault();if(!check(orc,err))return;openWA(orc);
+ const secs=[...orc.querySelectorAll('.of-sec')],steps=[...orc.querySelectorAll('.of-steps li')],bk=document.getElementById('ofBack'),nx=document.getElementById('ofNext');let st=0;
+ const go=i=>{st=i;secs.forEach((x,k)=>x.classList.toggle('cur',k===i));steps.forEach((x,k)=>{x.classList.toggle('on',k===i);x.classList.toggle('done',k<i)});
+  orc.classList.toggle('first',i===0);orc.classList.toggle('last',i===secs.length-1);err.textContent=''};
+ if(secs.length>1&&bk&&nx){orc.classList.add('stepped');go(0);
+  const top=()=>{const y=orc.getBoundingClientRect().top+scrollY-110;if(orc.getBoundingClientRect().top<0)scrollTo({top:y,behavior:reduce?'auto':'smooth'})};
+  nx.addEventListener('click',()=>{if(!check(secs[st],err))return;go(st+1);top()});
+  bk.addEventListener('click',()=>{if(st>0){go(st-1);top()}})}
+ orc.addEventListener('submit',e=>{e.preventDefault();if(orc.classList.contains('stepped')&&st<secs.length-1){if(check(secs[st],err))go(st+1);return}
+  if(!check(orc,err)){const bad=secs.findIndex(x=>!check(x,err));if(bad>=0&&orc.classList.contains('stepped')){go(bad);check(secs[bad],err)}return}openWA(orc);
   err.classList.add('ok');err.textContent='Mensagem pronta! Confirme o envio no WhatsApp.';setTimeout(()=>err.classList.remove('ok'),4000)})}
 const work=document.getElementById('work');
 if(work){const err=document.getElementById('workErr'),mail=document.getElementById('workMail');
