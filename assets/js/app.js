@@ -169,6 +169,12 @@ document.querySelectorAll('.rv,.dif-list li,.wide').forEach(el=>io.observe(el));
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&window.pnActive)pnActive(e.target.id)}),{rootMargin:'-45% 0px -50% 0px'});
 ['topo','apresentacao','contato'].forEach(id=>{const el=document.getElementById(id);if(el)so.observe(el)});
 
+/* ================= CARROSSEL DE SERVIÇOS ================= */
+{const el=document.getElementById('cc');
+ if(el&&window.CircularCarousel){const num=document.getElementById('ccNum'),btn=document.getElementById('ccPause');
+  const cc=CircularCarousel(el,{counter:i=>{num.textContent=String(i+1).padStart(2,'0')}});
+  if(btn)btn.addEventListener('click',()=>{const p=!cc.paused;cc.pause(p);btn.setAttribute('aria-pressed',p);btn.querySelector('span').textContent=p?'Retomar o giro':'Pausar o giro'});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches&&btn)btn.hidden=true}}
 /* ================= LOGO ELÉTRICA ================= */
 if(window.ElectricLogo){
  const FULL={color:'#a9c1ff',glowColor:'#2c56e0',scale:.62,strands:4,bend:.6,crackle:1.5,arcs:1,speed:2.5,interactive:true,intensity:1,glow:1,thickness:1.5,flicker:.6,fill:0,cursorIntensity:.75,cursorRadius:100};
