@@ -480,3 +480,14 @@ footer .socials{margin-top:30px}
 .gqf-txt mark{background:#2c56e0;color:#fff;padding:2px 8px;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:700}
 .gqf-txt b{color:var(--ink);font-weight:800}
 @media (prefers-reduced-motion:reduce){.gqf-w1,.gqf-w2,.gqf-ring,.gqf-photo img{transform:none}}
+
+/* ================= BENEFÍCIOS (trabalhe conosco) ================= */
+.ben{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01))}
+.ben-item{text-align:center;padding:40px 26px 44px;border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:center}
+.ben-item:first-child{border-left:0}
+.ben-item svg{width:62px;height:62px;fill:none;stroke:#9fb4ff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:22px;transition:transform .5s cubic-bezier(.22,1,.36,1),stroke .3s}
+.ben-item:hover svg{transform:translateY(-4px) scale(1.06);stroke:#fff}
+.ben-item h3{font-size:clamp(19px,1.6vw,23px);font-weight:800;letter-spacing:-.02em}
+.ben-item p{margin-top:10px;color:var(--mute);font-size:16px;line-height:1.55;max-width:24ch}
+@media (max-width:980px){.ben{grid-template-columns:1fr 1fr}.ben-item:nth-child(3){border-left:0}.ben-item:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:560px){.ben{grid-template-columns:1fr}.ben-item{border-left:0}.ben-item:nth-child(n+2){border-top:1px solid var(--line)}}
