@@ -666,3 +666,9 @@ body.noride .cap[data-stop="0"]{display:block;position:absolute;opacity:1!import
 .gf-rh iframe{height:1750px}
 @media (max-width:760px){.gf-orc iframe{height:2600px}.gf-rh iframe{height:1950px}}
 .orc-aside .btn.g{margin-top:18px}
+.cc{height:clamp(620px,66vw,800px)}
+@media (max-width:760px){.cc{height:clamp(520px,140vw,640px)}}
+/* sem contador/pausa no carrossel e sem numeração na apresentação */
+.cc-meta{display:none!important}
+.hud{display:none!important}
+.cap .eyebrow b{display:none}

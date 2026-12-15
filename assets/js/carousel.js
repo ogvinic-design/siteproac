@@ -6,7 +6,7 @@ const easeOutQuint=t=>1-Math.pow(1-t,5);
 const SPRING=118,SETTLE=9,DRAG_T=5,TO_RAD=Math.PI/180;
 
 function CircularCarousel(root,o){
- const s=Object.assign({cardW:340,cardH:460,gap:40,tilt:-5,perspective:2500,speed:14,direction:'left',momentum:.6,snap:true,
+ const s=Object.assign({cardW:390,cardH:530,gap:44,tilt:-5,perspective:2500,speed:14,direction:'left',momentum:.6,snap:true,
   pauseOnHover:true,parallax:.3,stretch:.5,depthFade:.55,introMs:1400},o);
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(reduce){s.speed=0;s.parallax=0;s.stretch=0}
@@ -19,7 +19,7 @@ function CircularCarousel(root,o){
  let raf=0,visible=false,started=false;
  const counter=o.counter,onChange=o.onChange;
  function measure(){const r=root.getBoundingClientRect();if(!r.width)return;
-  const span=2*R+s.cardW;let fit=Math.min(1,r.width*.96/span,(r.height*.86)/(s.cardH*1.15));if(r.width<760)fit=Math.min(1,r.width*.7/s.cardW,(r.height*.9)/s.cardH);st.fit=fit;
+  const span=2*R+s.cardW;let fit=Math.min(1,r.width*1.22/span,(r.height*.86)/(s.cardH*1.15));if(r.width<760)fit=Math.min(1,r.width*.78/s.cardW,(r.height*.9)/s.cardH);st.fit=fit;
   view.style.perspective=s.perspective+'px';stage.style.transform=`scale(${fit})`}
  const nearest=a=>Math.round(a/step)*step;
  function advance(dt,now){

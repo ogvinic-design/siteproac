@@ -20,12 +20,12 @@ const content=document.getElementById('content'),waf=document.getElementById('wa
 for(let i=0;i<STOPS.length-1;i++)dash.appendChild(document.createElement('i'));
 const dashes=[...dash.children];
 let stop=0,busy=false,ready=false,mode='ride',cool=0;
-const SKEY='proac_apresentacao_vista';let seen=false;try{seen=localStorage.getItem(SKEY)==='1'}catch(e){}
+const SKEY='proac_apresentacao_vista';let seen=false;try{localStorage.removeItem(SKEY);seen=sessionStorage.getItem(SKEY)==='1'}catch(e){}
 const skipBtn=document.getElementById('skip');
 function lock(on){root.style.overflow=on?'hidden':'';document.body.style.overflow=on?'hidden':''}
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 const startHash=location.hash.slice(1);
-function noRide(){mode='gone';lock(false);document.body.classList.add('noride');try{localStorage.setItem(SKEY,'1')}catch(e){}
+function noRide(){mode='gone';lock(false);document.body.classList.add('noride');try{sessionStorage.setItem(SKEY,'1')}catch(e){}
  if(ready){v.pause();v.currentTime=t(0)}}
 if(seen){mode='gone';document.body.classList.add('noride')}else{lock(true);scrollTo(0,0)}
 addEventListener('scroll',()=>{
