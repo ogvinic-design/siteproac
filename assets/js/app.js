@@ -20,19 +20,24 @@ const content=document.getElementById('content'),waf=document.getElementById('wa
 for(let i=0;i<STOPS.length-1;i++)dash.appendChild(document.createElement('i'));
 const dashes=[...dash.children];
 let stop=0,busy=false,ready=false,mode='ride',cool=0;
+const SKEY='proac_apresentacao_vista';let seen=false;try{seen=localStorage.getItem(SKEY)==='1'}catch(e){}
+const skipBtn=document.getElementById('skip');
 function lock(on){root.style.overflow=on?'hidden':'';document.body.style.overflow=on?'hidden':''}
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 const startHash=location.hash.slice(1);
-lock(true);scrollTo(0,0);
+function noRide(){mode='gone';lock(false);document.body.classList.add('noride');try{localStorage.setItem(SKEY,'1')}catch(e){}
+ if(ready){v.pause();v.currentTime=t(0)}}
+if(seen){mode='gone';document.body.classList.add('noride')}else{lock(true);scrollTo(0,0)}
 addEventListener('scroll',()=>{
  if(mode==='ride'&&scrollY>0)scrollTo(0,0);
- else if(mode==='free'&&scrollY<=0){mode='ride';lock(true)}
+ 
 },{passive:true});
 const t=f=>(f+.5)/FPS;
 const frame=()=>Math.round(v.currentTime*FPS-.5);
 function ui(){
- const f=ready?frame():0;
  const ctop=content.getBoundingClientRect().top;
+ if(mode==='gone'){hdr.classList.toggle('solid',scrollY>40);waf.classList.toggle('on',ctop<innerHeight*.5);requestAnimationFrame(ui);return}
+ const f=ready?frame():0;
  const vis=Math.max(0,Math.min(1,(ctop-innerHeight*.35)/(innerHeight*.5)));
  caps.forEach(c=>{const s=STOPS[+c.dataset.stop];let o=1-Math.abs(f-s)/38;o=Math.max(0,Math.min(1,o))*vis;
   c.style.opacity=o;c.style.transform=`translate3d(0,${(1-o)*26}px,0)`;c.classList.toggle('on',o>.5)});
@@ -40,7 +45,7 @@ function ui(){
  const L=LEVELS[k];if(num.textContent!==L[0]){num.textContent=L[0];word.textContent=L[1];tag.textContent=L[2]}
  for(let i=0;i<dashes.length;i++)dashes[i].style.setProperty('--f',Math.max(0,Math.min(1,(f-STOPS[i])/(STOPS[i+1]-STOPS[i]))));
  const out=ctop<innerHeight*.92;
- hud.style.opacity=out?0:1;hint.style.opacity=(out||busy||mode!=='ride')?0:1;
+ hud.style.opacity=out?0:1;hint.style.opacity=(out||busy||mode!=='ride')?0:1;if(skipBtn)skipBtn.classList.toggle('off',out||mode!=='ride');
  hdr.classList.toggle('solid',ctop<80);waf.classList.toggle('on',ctop<innerHeight*.5);
  requestAnimationFrame(ui);
 }
@@ -59,7 +64,7 @@ function go(to){
  }
 }
 function exitRide(id){
- mode='free';lock(false);
+ noRide();
  const el=id&&id!=='topo'?document.getElementById(id):content;
  requestAnimationFrame(()=>el.scrollIntoView({behavior:reduce?'auto':'smooth'}));
 }
@@ -84,7 +89,7 @@ addEventListener('keydown',e=>{if(mode!=='ride'||/INPUT|TEXTAREA|SELECT/.test(do
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{
  e.preventDefault();if(window.pnClose)pnClose();
  const id=a.dataset.go;
- if(id==='topo'){if(window.pnActive)pnActive('topo');mode='ride';lock(true);scrollTo({top:0,behavior:'auto'});if(stop!==0&&!busy)go(0);return}
+ if(id==='topo'){if(window.pnActive)pnActive('topo');scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
  exitRide(id);
 }));
 
@@ -92,8 +97,9 @@ document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>
 const lb=document.getElementById('lb'),lp=document.getElementById('lp');
 function start(url){v.src=url;v.addEventListener('loadeddata',()=>{ready=true;v.pause();v.currentTime=t(0);
  document.getElementById('loader').classList.add('done')},{once:true});v.load()}
+if(skipBtn)skipBtn.addEventListener('click',()=>{noRide();scrollTo({top:0,behavior:'auto'})});
 requestAnimationFrame(ui);
-fetch(VIDEO).then(async r=>{
+if(seen)document.getElementById('loader').classList.add('done');else fetch(VIDEO).then(async r=>{
  const tot=+r.headers.get('content-length')||0;
  if(!r.body||!tot){start(URL.createObjectURL(await r.blob()));return}
  const rd=r.body.getReader(),parts=[];let got=0;
@@ -101,7 +107,7 @@ fetch(VIDEO).then(async r=>{
   const p=Math.round(got/tot*100);lb.style.width=p+'%';lp.textContent=p+'%'}
  start(URL.createObjectURL(new Blob(parts,{type:'video/mp4'})));
 }).catch(()=>start(VIDEO));
-if(startHash&&document.getElementById(startHash)&&startHash!=='topo')setTimeout(()=>exitRide(startHash),60);
+if(!seen&&startHash&&document.getElementById(startHash)&&startHash!=='topo')setTimeout(()=>exitRide(startHash),60);
 }
 
 

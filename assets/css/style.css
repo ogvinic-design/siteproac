@@ -647,3 +647,14 @@ footer.compact .fgrid{grid-template-columns:1fr 1.4fr}
 .pb-alt a{color:#9fb4ff;text-decoration:underline}
 .of-ok[hidden]{display:none!important}
 .pb-frame iframe{height:min(1200px,150vh)}
+
+/* pular apresentação */
+.btn.skipr{position:fixed;right:var(--pad);bottom:96px;z-index:8;padding:12px 22px;font-size:14px;background:rgba(11,22,51,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.28);color:#fff;transition:opacity .35s,visibility .35s}
+.btn.skipr.off{opacity:0;visibility:hidden}
+@media (max-width:760px){.btn.skipr{bottom:auto;top:84px;padding:10px 18px;font-size:13px}}
+/* sem apresentação: fachada como capa normal, rolagem livre */
+body.noride #stage,body.noride .scrim{position:absolute;height:100vh}
+body.noride .cap,body.noride .hud,body.noride .hint,body.noride .btn.skipr,body.noride #loader{display:none}
+body.noride .cap[data-stop="0"]{display:block;position:absolute;opacity:1!important;transform:none!important;pointer-events:auto}
+.btn.skipr.specular{position:fixed;background:rgba(11,22,51,.55)!important;padding:13px 24px!important}
+@media (max-width:760px){.btn.skipr.specular{padding:11px 18px!important}}
