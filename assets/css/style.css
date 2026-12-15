@@ -658,3 +658,11 @@ body.noride .cap,body.noride .hud,body.noride .hint,body.noride .btn.skipr,body.
 body.noride .cap[data-stop="0"]{display:block;position:absolute;opacity:1!important;transform:none!important;pointer-events:auto}
 .btn.skipr.specular{position:fixed;background:rgba(11,22,51,.55)!important;padding:13px 24px!important}
 @media (max-width:760px){.btn.skipr.specular{padding:11px 18px!important}}
+
+/* Google Forms embutido */
+.gform{min-width:0}
+.gform iframe{display:block;width:100%;border:0;border-radius:24px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.gf-orc iframe{height:2350px}
+.gf-rh iframe{height:1750px}
+@media (max-width:760px){.gf-orc iframe{height:2600px}.gf-rh iframe{height:1950px}}
+.orc-aside .btn.g{margin-top:18px}

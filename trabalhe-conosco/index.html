@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://formsubmit.co; frame-src https://www.youtube-nocookie.com https://primebid.com.br https://www.primebid.com.br; manifest-src 'self'; base-uri 'none'; form-action https://formsubmit.co; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://formsubmit.co; frame-src https://docs.google.com https://www.youtube-nocookie.com https://primebid.com.br https://www.primebid.com.br; manifest-src 'self'; base-uri 'none'; form-action https://formsubmit.co; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <meta name="format-detection" content="telephone=no">
@@ -67,29 +67,12 @@
    <div>
     <span class="kicker">Candidatura</span>
     <h2 class="rv"><span>Preencha o formulário</span><span>e envie seu currículo.</span></h2>
+    <p class="lede small">No formulário, cole o link do seu currículo (Google Drive, OneDrive ou LinkedIn). Se preferir, envie pelo WhatsApp <a href="https://wa.me/5511930494888" target="_blank" rel="noopener noreferrer">(11) 93049-4888</a>.</p>
     <p class="lede">Estamos sempre em busca de profissionais comprometidos para fazer a diferença.</p>
     <p class="lede small">Seus dados serão usados somente para os processos seletivos da PROAC. <a href="../privacidade/">Política de Privacidade</a>.</p>
    </div>
-   <form id="work" novalidate data-intro="Olá, PROAC! Quero me candidatar a uma vaga." method="post" enctype="multipart/form-data" action="https://formsubmit.co/rh@proac.com.br">
-    <input type="hidden" name="_subject" value="Nova candidatura pelo site PROAC">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_next" id="workNext" value="">
-    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="two"><div class="f" data-k="nome" data-label="Nome completo" data-req="Informe seu nome completo."><label for="f-nome">Nome completo <b aria-hidden="true">*</b></label><input id="f-nome" name="nome" type="text" autocomplete="name"></div><div class="f" data-k="email" data-label="E-mail" data-req="Informe seu e-mail." data-type="email"><label for="f-email">E-mail <b aria-hidden="true">*</b></label><input id="f-email" name="email" type="email" autocomplete="email"></div></div>
-    <div class="two"><div class="f" data-k="tel" data-label="Telefone / WhatsApp" data-req="Informe seu telefone." data-type="tel"><label for="f-tel">Telefone / WhatsApp <b aria-hidden="true">*</b></label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel"></div><div class="f" data-k="nasc" data-label="Data de nascimento" data-req="Informe sua data de nascimento."><label for="f-nasc">Data de nascimento <b aria-hidden="true">*</b></label><input id="f-nasc" name="nasc" type="date" autocomplete="bday"></div></div>
-    <div class="two"><div class="f" data-k="bairro" data-label="Bairro onde mora" data-req="Informe o bairro onde você mora."><label for="f-bairro">Bairro onde mora <b aria-hidden="true">*</b></label><input id="f-bairro" name="bairro" type="text"></div><div class="f" data-k="area" data-label="Área de interesse" data-req="Selecione uma área."><label for="f-area">Área de interesse <b aria-hidden="true">*</b></label><select id="f-area" name="area"><option>Portaria e controle de acesso</option><option>Limpeza e conservação</option><option>Jardinagem e paisagismo</option><option>Manutenção</option><option>Recepção</option><option>Administrativo</option></select></div></div>
-    <div class="field file">
-     <label for="f-cv">Currículo <span aria-hidden="true">*</span></label>
-     <label class="drop" for="f-cv"><input id="f-cv" type="file" name="attachment" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><span class="drop-t" id="cvName">Escolher arquivo</span><small>PDF, DOC ou DOCX, até 5 MB</small></label>
-    </div>
-    <label class="check"><input type="checkbox" name="consent" value="sim"><span>Autorizo o armazenamento dos meus dados para participar dos processos seletivos da PROAC.</span></label>
-    <p class="err" id="workErr" role="alert"></p>
-    <div class="btns">
-     <button class="btn" type="submit" data-specular id="workSend">Enviar candidatura</button>
-    </div>
-    <div class="of-ok" id="workOk" hidden><strong>Candidatura enviada!</strong><span>Recebemos seus dados e seu currículo. Boa sorte!</span></div>
-   </form>
+   <div class="gform gf-rh"><iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfL0CLB6oLFc_O-k1JinMZ4mlxqIJHoDljHGqYRWE_gwNFSnA/viewform?embedded=true" title="Formulário de candidatura PROAC" loading="lazy">Carregando…</iframe>
+    <p class="pb-alt">O formulário não carregou? <a href="https://docs.google.com/forms/d/e/1FAIpQLSfL0CLB6oLFc_O-k1JinMZ4mlxqIJHoDljHGqYRWE_gwNFSnA/viewform" target="_blank" rel="noopener noreferrer">Abrir em outra aba</a>.</p></div>
   </div>
  </section> <section class="blk ">
   <span class="kicker">Processo seletivo</span>
