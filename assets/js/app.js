@@ -265,6 +265,15 @@ requestAnimationFrame(dayTick);
 /* ================= BOTÕES DE ENVIAR ================= */
 if(window.Specular)document.querySelectorAll('[data-specular]').forEach(b=>Specular(b,{radius:18,lineColor:'#ffffff',baseColor:'#525252',intensity:1,idleIntensity:.35,shineSize:10,shineFade:34,thickness:1.2,glow:1,followMouse:true,proximity:250}));
 /* ================= FORMULÁRIOS → WHATSAPP ================= */
+/* envio direto para o Google Forms (fica salvo lá; o Google avisa por e-mail) */
+const GF_MAP={orcForm:{local:'1844470504',servico:'1430833039',nome:'1247700170',cargo:'193351976',org:'270727669',endereco:'1844816364',email:'116886011',tel:'2104533531',msg:'1429057427'},
+ work:{nome:'870746635',email:'1478144198',tel:'972278181',bairro:'955754726',area:'1191217999',cv:'46878503',nasc:'259851737'}};
+function gformSend(form){const map=GF_MAP[form.id],fd=new FormData(form),body=new URLSearchParams();
+ Object.entries(map).forEach(([k,id])=>{fd.getAll(k).map(x=>String(x).trim()).filter(Boolean).forEach(v=>{
+  if(k==='nasc'){const [y,m,d]=v.split('-');body.append('entry.'+id+'_year',y);body.append('entry.'+id+'_month',String(+m));body.append('entry.'+id+'_day',String(+d))}
+  else body.append('entry.'+id,v)})});
+ const url=form.dataset.gform.replace(/\/viewform.*$/,'/formResponse');
+ return fetch(url,{method:'POST',mode:'no-cors',body})}
 function collect(form){const fd=new FormData(form),out=[];
  form.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k,v=fd.getAll(k).map(x=>String(x).trim()).filter(Boolean).join(', ');if(v)out.push([el.dataset.label,v])});return out}
 function waText(form){return [form.dataset.intro].concat(collect(form).map(([l,v])=>l+': '+v)).join('\n')}
@@ -319,31 +328,21 @@ if(orc){const err=document.getElementById('orcErr'),bubble=document.getElementBy
  orc.addEventListener('submit',e=>{e.preventDefault();if(orc.classList.contains('stepped')&&st<secs.length-1){if(check(secs[st],err))go(st+1);return}
   if(!valid())return;
   const hp=orc.querySelector('[name=_honey]');if(hp&&hp.value)return;
-  const data={_subject:orc.dataset.subject,_template:'table',_captcha:'false'};collect(orc).forEach(([l,v])=>{data[l]=v});
-  const em=orc.querySelector('[name=email]');if(em&&em.value)data._replyto=em.value.trim();
-  send.disabled=true;send.textContent='Enviando…';err.textContent='';
-  const viaPost=()=>{const f=document.createElement('form');f.method='POST';f.action='https://formsubmit.co/'+orc.dataset.mail;f.hidden=true;
-   const add=(k,v)=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.appendChild(i)};
-   Object.entries(data).forEach(([k,v])=>add(k,v));add('_next',location.origin+location.pathname+'?enviado=1#form');document.body.appendChild(f);f.submit()};
-  const c=window.AbortController?new AbortController():null;const tm=setTimeout(()=>{if(c)c.abort()},12000);
-  fetch('https://formsubmit.co/ajax/'+orc.dataset.mail,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:c?c.signal:undefined})
-   .then(r=>r.json().then(j=>{if(!r.ok||String(j.success)==='false')throw new Error(j.message||'erro')}))
-   .then(()=>{clearTimeout(tm);orc.classList.add('sent');ok.hidden=false;ok.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})})
-   .catch(()=>{clearTimeout(tm);viaPost()})})
+  send.disabled=true;const lbl=send.textContent;send.textContent='Enviando…';err.textContent='';
+  gformSend(orc).then(()=>{orc.classList.add('sent');ok.hidden=false;ok.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})})
+   .catch(()=>{err.textContent='Não foi possível enviar agora. Verifique sua internet ou use o botão do WhatsApp.'})
+   .finally(()=>{send.disabled=false;send.textContent=lbl})})
  if(new URLSearchParams(location.search).get('enviado')==='1'){orc.classList.add('sent');ok.hidden=false}}
 const work=document.getElementById('work');
-if(work){const err=document.getElementById('workErr'),cv=document.getElementById('f-cv'),cvName=document.getElementById('cvName'),wok=document.getElementById('workOk');
- if(new URLSearchParams(location.search).get('enviado')==='1'){work.classList.add('sent');wok.hidden=false}
- if(cv)cv.addEventListener('change',()=>{cvName.textContent=cv.files[0]?cv.files[0].name:'Escolher arquivo';err.textContent=''});
- work.addEventListener('submit',e=>{
-  if(!check(work,err)){e.preventDefault();return}
-  const f=cv&&cv.files[0];
-  if(!f){e.preventDefault();err.textContent='Anexe seu currículo.';return}
-  if(!/\.(pdf|docx?)$/i.test(f.name)){e.preventDefault();err.textContent='O currículo precisa estar em PDF, DOC ou DOCX.';return}
-  if(f.size>5*1024*1024){e.preventDefault();err.textContent='O currículo precisa ter até 5 MB.';return}
-  const hp=work.querySelector('[name=_honey]');if(hp&&hp.value){e.preventDefault();return}
-  document.getElementById('workNext').value=location.origin+location.pathname+'?enviado=1#candidatura';
-  const b=document.getElementById('workSend');b.textContent='Enviando…';setTimeout(()=>{b.disabled=true},0)})
+if(work){const err=document.getElementById('workErr'),wok=document.getElementById('workOk'),b=document.getElementById('workSend');
+ work.addEventListener('submit',e=>{e.preventDefault();
+  if(!check(work,err))return;
+  const cv=work.querySelector('[name=cv]');if(cv&&!/^https?:\/\/\S+\.\S+/i.test(cv.value.trim())){err.textContent='Cole um link válido do currículo (começando com https://).';cv.focus();return}
+  const hp=work.querySelector('[name=_honey]');if(hp&&hp.value)return;
+  b.disabled=true;const lbl=b.textContent;b.textContent='Enviando…';err.textContent='';
+  gformSend(work).then(()=>{work.classList.add('sent');wok.hidden=false;wok.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})})
+   .catch(()=>{err.textContent='Não foi possível enviar agora. Verifique sua internet ou mande pelo WhatsApp.'})
+   .finally(()=>{b.disabled=false;b.textContent=lbl})})
 }
 document.querySelectorAll('[data-yt]').forEach(c=>{const b=c.querySelector('.yt-play');if(!b)return;
  const play=()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+c.dataset.yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';
