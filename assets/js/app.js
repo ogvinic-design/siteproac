@@ -315,12 +315,16 @@ if(orc){const err=document.getElementById('orcErr'),bubble=document.getElementBy
   const hp=orc.querySelector('[name=_honey]');if(hp&&hp.value)return;
   const data={_subject:orc.dataset.subject,_template:'table',_captcha:'false'};collect(orc).forEach(([l,v])=>{data[l]=v});
   const em=orc.querySelector('[name=email]');if(em&&em.value)data._replyto=em.value.trim();
-  send.disabled=true;const lbl=send.textContent;send.textContent='Enviando…';err.textContent='';
-  fetch('https://formsubmit.co/ajax/'+orc.dataset.mail,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+  send.disabled=true;send.textContent='Enviando…';err.textContent='';
+  const viaPost=()=>{const f=document.createElement('form');f.method='POST';f.action='https://formsubmit.co/'+orc.dataset.mail;f.hidden=true;
+   const add=(k,v)=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.appendChild(i)};
+   Object.entries(data).forEach(([k,v])=>add(k,v));add('_next',location.origin+location.pathname+'?enviado=1#form');document.body.appendChild(f);f.submit()};
+  const c=window.AbortController?new AbortController():null;const tm=setTimeout(()=>{if(c)c.abort()},12000);
+  fetch('https://formsubmit.co/ajax/'+orc.dataset.mail,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:c?c.signal:undefined})
    .then(r=>r.json().then(j=>{if(!r.ok||String(j.success)==='false')throw new Error(j.message||'erro')}))
-   .then(()=>{orc.classList.add('sent');ok.hidden=false;ok.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})})
-   .catch(()=>{err.textContent='Não foi possível enviar agora. Tente de novo ou use o botão do WhatsApp.'})
-   .finally(()=>{send.disabled=false;send.textContent=lbl})})}
+   .then(()=>{clearTimeout(tm);orc.classList.add('sent');ok.hidden=false;ok.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})})
+   .catch(()=>{clearTimeout(tm);viaPost()})})
+ if(new URLSearchParams(location.search).get('enviado')==='1'){orc.classList.add('sent');ok.hidden=false}}
 const work=document.getElementById('work');
 if(work){const err=document.getElementById('workErr'),cv=document.getElementById('f-cv'),cvName=document.getElementById('cvName'),wok=document.getElementById('workOk');
  if(new URLSearchParams(location.search).get('enviado')==='1'){work.classList.add('sent');wok.hidden=false}
