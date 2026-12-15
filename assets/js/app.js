@@ -266,7 +266,8 @@ requestAnimationFrame(dayTick);
 if(window.Specular)document.querySelectorAll('[data-specular]').forEach(b=>Specular(b,{radius:18,lineColor:'#ffffff',baseColor:'#525252',intensity:1,idleIntensity:.35,shineSize:10,shineFade:34,thickness:1.2,glow:1,followMouse:true,proximity:250}));
 /* ================= FORMULÁRIOS → WHATSAPP ================= */
 /* envio direto para o Google Forms (fica salvo lá; o Google avisa por e-mail) */
-const GF_MAP={orcForm:{local:'1844470504',servico:'1430833039',nome:'1247700170',cargo:'193351976',org:'270727669',endereco:'1844816364',email:'116886011',tel:'2104533531',msg:'1429057427'},
+const GF_MAP={ppForm:{local:'1844470504',servico:'1430833039',nome:'1247700170',cargo:'193351976',org:'270727669',endereco:'1844816364',email:'116886011',tel:'2104533531',msg:'1429057427',desafio:'1058520835'},
+ orcForm:{local:'1844470504',servico:'1430833039',nome:'1247700170',cargo:'193351976',org:'270727669',endereco:'1844816364',email:'116886011',tel:'2104533531',msg:'1429057427'},
  work:{nome:'870746635',email:'1478144198',tel:'972278181',bairro:'955754726',area:'1191217999',cv:'46878503',nasc:'259851737'}};
 function gformSend(form){const map=GF_MAP[form.id],fd=new FormData(form),body=new URLSearchParams();
  Object.entries(map).forEach(([k,id])=>{fd.getAll(k).map(x=>String(x).trim()).filter(Boolean).forEach(v=>{
@@ -333,6 +334,33 @@ if(orc){const err=document.getElementById('orcErr'),bubble=document.getElementBy
    .catch(()=>{err.textContent='Não foi possível enviar agora. Verifique sua internet ou use o botão do WhatsApp.'})
    .finally(()=>{send.disabled=false;send.textContent=lbl})})
  if(new URLSearchParams(location.search).get('enviado')==='1'){orc.classList.add('sent');ok.hidden=false}}
+
+/* formulário de proposta em 3 etapas */
+const pp=document.getElementById('ppForm');
+if(pp){const steps=[...pp.querySelectorAll('.pp-step')],dots=[...pp.querySelectorAll('.pp-prog li')],bar=document.getElementById('ppBar'),
+ err=document.getElementById('ppErr'),cnt=document.getElementById('ppCount'),ta=pp.querySelector('[name=msg]'),tc=document.getElementById('ppTc'),ok=document.getElementById('ppOk'),send=document.getElementById('ppSend');let st=0;
+ const go=(i,scroll=true)=>{st=i;steps.forEach((s,k)=>{s.hidden=k!==i});dots.forEach((d,k)=>{d.classList.toggle('on',k===i);d.classList.toggle('done',k<i)});
+  bar.style.width=((i+1)/steps.length*100)+'%';err.textContent='';
+  if(scroll){const t=pp.getBoundingClientRect().top;if(t<70)scrollTo({top:scrollY+t-100,behavior:reduce?'auto':'smooth'})}
+  const f=steps[i].querySelector('input:not([type=checkbox]),select,textarea');if(scroll&&f&&i>0)f.focus({preventScroll:true})};
+ const upd=()=>{const v=[...pp.querySelectorAll('[name=servico]:checked')].map(x=>x.value);cnt.textContent='';
+  if(v.length){const b=document.createElement('b');b.textContent=v.length;cnt.append(b,' selecionado(s): '+v.join(', '))}};
+ pp.addEventListener('change',e=>{if(e.target.name==='servico'){upd();err.textContent=''}});
+ if(ta&&tc)ta.addEventListener('input',()=>{tc.textContent=ta.value.length+'/600'});
+ pp.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>{if(check(steps[st],err))go(st+1)}));
+ pp.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>go(Math.max(0,st-1))));
+ const map={portaria:'Portaria 24h',controle:'Controlador de Acesso',recepcao:'Recepcionista',limpeza:'Auxiliar de Limpeza',jardinagem:'Jardinagem',manutencao:'Manutenção Predial',facilities:'Serviços Personalizados',zeladoria:'Zeladoria Predial'};
+ const q=new URLSearchParams(location.search).get('servico');if(q&&map[q]){const c=pp.querySelector(`[name=servico][value="${map[q]}"]`);if(c){c.checked=true;upd()}}
+ go(0,false);
+ pp.addEventListener('submit',e=>{e.preventDefault();
+  if(st<steps.length-1){if(check(steps[st],err))go(st+1);return}
+  for(let k=0;k<steps.length;k++){if(!check(steps[k],err)){const m=err.textContent;go(k);err.textContent=m;return}}
+  const hp=pp.querySelector('[name=_honey]');if(hp&&hp.value)return;
+  send.disabled=true;const lbl=send.innerHTML;send.textContent='Enviando…';err.textContent='';
+  gformSend(pp).then(()=>{pp.classList.add('sent');ok.hidden=false;bar.style.width='100%';dots.forEach(d=>{d.classList.remove('on');d.classList.add('done')});ok.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})})
+   .catch(()=>{err.textContent='Não foi possível enviar agora. Verifique sua internet ou fale com a gente pelo WhatsApp.'})
+   .finally(()=>{send.disabled=false;send.innerHTML=lbl})})
+}
 const work=document.getElementById('work');
 if(work){const err=document.getElementById('workErr'),wok=document.getElementById('workOk'),b=document.getElementById('workSend');
  work.addEventListener('submit',e=>{e.preventDefault();
